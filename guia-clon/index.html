@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>Tu clon, paso a paso</title>
+<meta name="claude:search" content="Guía práctica para hacer un clon de video con inteligencia artificial a partir de una foto, en tres pasos: recursos, clonarlo y edición. Trae los prompts listos para copiar y un armador que junta el guion, la voz y el bloqueo de cara en un solo prompt. Diseño lima y negro, pensado para leer en el celular. También se la puede llamar tutorial de avatar con Google Flow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="De una foto a un video donde tu clon habla a cámara. Los prompts listos para copiar.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tu clon, paso a paso">
+<meta property="og:description" content="De una foto a un video donde tu clon habla a cámara. Los prompts listos para copiar.">
+<meta property="og:url" content="https://iantoledo-ia.github.io/Portfolio/guia-clon/">
+<meta property="og:image" content="https://iantoledo-ia.github.io/Portfolio/guia-clon/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23DDF344'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%230F100D'%3EIT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700&family=Sansita+Swashed:wght@800;900&display=swap">
+<style>
+:root{color-scheme:dark;--li:#DDF344;--ne:#0F100D;--ga:#DCDED4;--bl:#F1F2EA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ne);color:var(--bl);font:17px/1.55 Asap,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(44px,8vw,88px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+h1,h2{font-family:'Sansita Swashed',Georgia,serif;font-weight:900;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,11vw,92px)}h2{font-size:clamp(40px,8vw,68px)}
+h3{font-size:22px;line-height:1.25;margin:44px 0 8px}
+p,ul,ol{margin:0 0 14px;max-width:66ch}li{margin-bottom:7px}ul,ol{padding-left:1.25em}
+a{color:inherit;text-underline-offset:3px}
+.lima{background:var(--li);color:var(--ne)}.gris{background:var(--ga);color:var(--ne)}.negro h2{color:var(--li)}
+.lead{font-size:20px;line-height:1.45;margin-top:16px}
+header .in{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+.duo{display:flex;justify-content:center;align-items:center}
+figure{margin:0;background:var(--bl);color:var(--ne);padding:8px 8px 0;border-radius:20px;box-shadow:0 22px 40px rgba(40,44,10,.35);width:46%;max-width:270px}
+figure img,figure video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:13px}
+figcaption{font:900 21px/1 'Sansita Swashed',Georgia,serif;padding:11px 6px 14px}
+.duo figure:first-child{transform:rotate(-4deg)}.duo figure:last-child{transform:rotate(3deg) translateY(14px);margin-left:-8px}
+nav{display:flex;gap:10px;overflow-x:auto;padding:14px max(5vw,18px);background:var(--ne);border-bottom:1px solid #2A2D24}
+nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:99px;background:#24261F;text-decoration:none;font-weight:600}
+.box{margin:14px 0 20px;border-radius:20px;background:#1D1F19;color:var(--bl);overflow:hidden}
+.box>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 20px;background:#2A2D24;font-weight:700}
+pre{margin:0;padding:18px 20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.55 Asap,system-ui,sans-serif}
+pre.alto{max-height:300px;overflow-y:auto}
+button{flex:none;min-height:44px;border:0;border-radius:99px;padding:0 22px;background:var(--li);color:var(--ne);font:700 16px Asap,system-ui,sans-serif;cursor:pointer}
+button:hover{background:#EBFB7A}
+:focus-visible{outline:3px solid var(--li);outline-offset:3px}.lima :focus-visible,.gris :focus-visible{outline-color:var(--ne)}
+mark{background:var(--li);color:var(--ne);border-radius:5px;padding:0 5px}
+.box mark{background:#4A5116;color:var(--bl)}
+.nota{border-radius:18px;padding:16px 20px;background:#24261F;max-width:none}
+.gris .nota{background:#C9CCBE}.lima .nota{background:#CCE22F}
+.refs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:560px;margin:20px 0}
+.refs figure{width:auto;max-width:none;box-shadow:none}
+.refs figcaption small{display:block;font:600 14px/1.35 Asap,system-ui,sans-serif;margin-top:6px}
+.refs svg{display:block;width:100%;aspect-ratio:3/4;border-radius:13px;background:#C4C7BA}
+.form{display:grid;gap:16px;margin:18px 0}
+label,legend{font-weight:700;padding:0}
+textarea{display:block;width:100%;margin-top:8px;min-height:112px;border-radius:16px;border:2px solid #4A4E3E;background:#1D1F19;color:var(--bl);padding:14px 16px;font:17px/1.5 Asap,system-ui,sans-serif;resize:vertical}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}legend{margin-bottom:8px}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:99px;background:#24261F;cursor:pointer}
+input[type=radio]{accent-color:var(--li);width:20px;height:20px;margin:0}
+#cu{margin:0;font-weight:600}
+.cols{display:grid;gap:8px 48px}
+.cuenta{display:flex;flex-wrap:wrap;gap:12px 56px;margin:26px 0 0}.cuenta p{margin:0;font-weight:600;font-size:19px}.cuenta b{display:block;font:900 clamp(76px,17vw,132px)/.95 'Sansita Swashed',Georgia,serif;letter-spacing:-.03em}
+.cuenta{display:grid;grid-template-columns:repeat(2,max-content);gap:22px clamp(24px,6vw,72px)}.cuenta p{max-width:none;line-height:1.3}.cuenta .max{grid-column:1/-1}.cuenta .max b{font-size:clamp(150px,44vw,290px);line-height:.86;margin-bottom:10px}.cuenta p:not(.max) b{font-size:clamp(58px,14vw,92px)}.ig{margin:20px 0 0}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px}th{font-size:15px;text-align:right;padding:8px 0 8px 12px;vertical-align:bottom}th:first-child,td:first-child{text-align:left;padding-left:0}td{padding:13px 0 13px 12px;border-top:2px solid rgba(15,16,13,.16);text-align:right;font-weight:700;font-size:20px;vertical-align:top}td:first-child{font-size:17px}td small{display:block;font-weight:400;font-size:15px;line-height:1.4}tr:last-child td{background:var(--li);border:0}tbody tr:last-child td:first-child{padding-left:14px;border-radius:14px 0 0 14px}tbody tr:last-child td:last-child{padding-right:14px;border-radius:0 14px 14px 0}
+.cta{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:99px;background:var(--ne);color:var(--li);font-weight:700;font-size:19px;text-decoration:none;margin-top:10px}
+footer{padding-block:30px;color:#A9AD9B;font-size:15px}
+@media(min-width:820px){header .in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="lima"><div class="in">
+<div><h1>Tu clon, paso a paso</h1>
+<p class="lead">De una foto a un video donde tu clon habla a cámara. Acá están los prompts que uso, listos para copiar.</p>
+<p><strong>@ian.toledo_</strong></p></div>
+<div class="duo"><figure><img src="selfie.jpg" alt="Selfie en el espejo, la foto original" width="600" height="800"><figcaption>la foto</figcaption></figure>
+<figure><video src="clon.mp4" poster="clon.jpg" autoplay muted loop playsinline aria-label="El clon hablando a cámara"></video><figcaption>el clon</figcaption></figure></div>
+</div></header>
+
+<nav aria-label="Secciones"><a href="#recursos">1. Recursos</a><a href="#clonarlo">2. Clonarlo</a><a href="#voz">Tu voz</a><a href="#edicion">3. Edición</a><a href="#costos">Cuánto cuesta</a></nav>
+
+<section class="gris" id="recursos"><div class="in"><h2>1. Recursos</h2>
+<p class="lead">Con una foto y un guion ya podés empezar.</p>
+<div class="cols"><div><h3>La foto</h3><ul>
+<li>Cara completa, sin anteojos de sol ni gorra.</li>
+<li>Luz pareja, de día y cerca de una ventana.</li>
+<li>Nítida y sin filtros. La IA copia lo que ve.</li>
+<li>Una selfie en el espejo sirve: la del ejemplo es eso.</li></ul></div>
+<div><h3>El guion</h3><ul>
+<li>Escribilo como hablás.</li>
+<li>Cortalo en partes de unas 20 palabras. Cada parte es un clip de 8 segundos.</li></ul></div>
+<div><h3>Google Flow</h3><p>Es la herramienta donde se hacen la foto y el video. El modelo de video que uso es <strong>Omni Flash 1.2</strong>. Entrás en <a href="https://flow.google.com">flow.google.com</a> con tu cuenta de Google. Tenés que ser mayor de 18.</p></div>
+<div><h3>Un audio tuyo, si querés tu propia voz</h3><p>Grabá entre 1 y 3 minutos hablando normal, sin música ni ruido. Para clonar la voz <strong>necesitás una suscripción paga de <a href="https://try.elevenlabs.io/gywa3rtmd1g4">ElevenLabs</a></strong>. Sin ella, tu clon habla con una voz creada por Flow.</p></div></div>
+<p class="nota">Usá tu cara y tu voz, o las de alguien que te haya dado permiso.</p>
+</div></section>
+
+<section class="negro" id="clonarlo"><div class="in"><h2>2. Clonarlo</h2>
+<p class="lead">Primero definís la cara. Después la bloqueás para que no cambie.</p>
+
+<h3>Hacé la foto mirando a cámara</h3>
+<p>En Flow creá un proyecto, elegí <strong>Imagen</strong>, subí tu foto y pegá esto:</p>
+<div class="box"><div>Foto de frente<button>Copiar</button></div><pre>Using this image as reference, keep the SAME person (same face and identity), the same outfit and the same setting. Render a clean front-facing view, the person looking directly at the camera. Photorealistic, natural skin texture and lighting.</pre></div>
+
+<h3>¿Querés otra ropa u otro fondo?</h3>
+<p>Usá este en su lugar y cambiá lo que está marcado. Si tu remera lleva logo, subí también la imagen del logo.</p>
+<div class="box"><div>Cambiar ropa y lugar<button>Copiar</button></div><pre>Using this image as reference, keep the SAME person (same face and identity, same hair, same skin tone). Change only the outfit, the pose and the setting. Outfit: <mark>plain black t-shirt and black jeans</mark>. Pose: <mark>sitting on a chair, hands relaxed, looking directly at the camera</mark>. Setting: <mark>plain light gray studio background</mark>. Vertical framing. Photorealistic, natural skin texture and lighting. Do not alter the face.</pre></div>
+<p>Generá varias y quedate con la que más se parezca. Esa es tu <strong>imagen 1</strong>.</p>
+
+<h3>Armá la ficha de 9 ángulos</h3>
+<p>Es lo que evita que te salga alguien distinto en cada toma. Con tu imagen 1 como referencia, pegá esto:</p>
+<div class="box"><div>Ficha de personaje<button>Copiar</button></div><pre class="alto" tabindex="0">Using the reference image as the ONLY source of identity, generate a professional 3×3 character sheet showing the exact same person from multiple angles and expressions.
+
+The identity must remain absolutely identical to the reference:
+- Same facial structure
+- Same eye shape and spacing
+- Same nose
+- Same lips
+- Same jawline
+- Same hairstyle and hairline
+- Same skin tone
+- Same proportions
+- Same age
+- Same ethnicity
+- Same facial asymmetries and unique identifying features
+
+Do NOT beautify, stylize, or reinterpret the person in any way.
+
+Create a clean character sheet with nine evenly spaced portraits on a neutral light gray background.
+
+Include:
+• Front view (neutral)
+• Left profile (90°)
+• Right profile (90°)
+• Left three-quarter view
+• Right three-quarter view
+• Slight downward gaze
+• Slight upward gaze
+• Serious expression
+• Neutral expression
+
+Lighting should be soft and perfectly consistent across every frame, similar to a professional modeling digitization session.
+Hair, clothing, makeup and accessories must remain identical in every portrait.
+The camera distance, focal length and framing should stay consistent throughout.
+
+Ultra high realism.
+Extremely accurate identity preservation.
+No artistic interpretation.
+No beauty filters.
+No skin smoothing.
+No extra accessories.
+No background variation.
+
+The final result should look like a facial identity reference sheet used by professional VFX, AAA game studios, or film character departments.</pre></div>
+<p>Mirala con calma. Si alguna cara no se parece, generala de nuevo. Cuando las nueve están bien, esa es tu <strong>imagen 2</strong>.</p>
+
+<h3>Hacelo hablar</h3>
+<div class="refs"><figure><img src="clon.jpg" alt="Foto del clon sentado" width="600" height="800"><figcaption>imagen 1<small>La escena: ropa, lugar y encuadre</small></figcaption></figure>
+<figure><svg id="fi" viewBox="0 0 90 120" role="img" aria-label="Dibujo de una ficha con nueve ángulos de la misma cara"></svg><figcaption>imagen 2<small>La ficha: bloquea la cara</small></figcaption></figure></div>
+<ol><li>En Flow elegí <strong>Video</strong> y después <strong>Ingredientes</strong>, que es donde se cargan las imágenes.</li>
+<li>Subí primero la imagen 1 y después la imagen 2. El orden importa.</li>
+<li>Elegí el modelo <strong>Omni Flash 1.2</strong>, formato vertical y 8 segundos. Probá en 360p y, cuando te guste, <a href="#maximizar">pasalo a 720p</a>.</li>
+<li>Escribí tu guion acá abajo, copiá el prompt completo y pegalo en Flow.</li></ol>
+
+<div class="form"><label for="gu">Tu guion para este clip<textarea id="gu">Hola. Si querés subir contenido pero no tenés tiempo para grabarte, quedate, porque esto te va a servir.</textarea></label>
+<p id="cu" role="status"></p>
+<fieldset><legend>Tu clon es</legend><label><input type="radio" name="ge" id="ho" value="h" checked>Hombre</label><label><input type="radio" name="ge" id="mu" value="m">Mujer</label></fieldset></div>
+<div class="box"><div>Tu prompt completo<button>Copiar</button></div><pre id="sa"></pre></div>
+<p>La voz viene para alguien de unos 25 años. Si no es tu caso, cambiá la edad y el tono en la última parte.</p>
+<p class="nota"><strong>Para el próximo clip</strong> cambiá solo el guion. Usá siempre las mismas dos imágenes y la misma voz.</p>
+</div></section>
+
+<section class="lima" id="voz"><div class="in"><h2>Tu propia voz</h2>
+<p class="lead">Este paso es opcional y requiere una suscripción paga de ElevenLabs. El plan gratis no permite clonar la voz.</p>
+<ol><li>Creá tu cuenta en <a href="https://try.elevenlabs.io/gywa3rtmd1g4">ElevenLabs</a> y elegí un plan pago.</li>
+<li>Andá a <strong>Voices</strong>, tocá el <strong>+</strong> y elegí <strong>Instant Voice Clone</strong>.</li>
+<li>Subí tu audio, ponele nombre y guardá la voz.</li>
+<li>Descargá de Flow el clip donde tu clon ya habla.</li>
+<li>Abrí <strong>Voice Changer</strong>, subí ese clip, elegí tu voz y generá. Si no te acepta el video, subí solo el audio.</li>
+<li>En tu editor, silenciá el clip original y poné el audio nuevo en el mismo lugar.</li></ol>
+<p>El cambiador respeta el ritmo del original, así que los labios siguen coincidiendo. Por eso conviene hacerlo al final, con el clip ya elegido.</p>
+</div></section>
+
+<section class="negro" id="edicion"><div class="in"><h2>3. Edición</h2>
+<p class="lead">El clon sale crudo. La edición hace que se queden mirando.</p>
+<div class="cols"><div><h3>Uní y cortá</h3><p>Poné los clips en orden y sacá los silencios del principio y del final.</p></div>
+<div><h3>Subtítulos</h3><p>Pocas palabras por vez, grandes, y con la palabra importante en otro color.</p></div>
+<div><h3>Zooms</h3><p>Un acercamiento suave en cada idea nueva. También disimula el corte entre dos clips.</p></div>
+<div><h3>Animaciones</h3><p>Mostrá en pantalla lo que estás contando: un dato, un objeto, una captura.</p></div></div>
+<h3>Si algo sale mal</h3>
+<ul><li><strong>No se parece:</strong> rehacé la ficha. El problema casi siempre empieza ahí.</li>
+<li><strong>Habla apurado o se come palabras:</strong> el guion es largo para ese clip. Dividilo en dos.</li>
+<li><strong>Manos raras:</strong> generá otra vez el mismo prompt. Cada intento sale distinto.</li>
+<li><strong>Cambia la voz entre clips:</strong> revisá que el texto de la voz sea idéntico en todos, o usá tu voz clonada.</li></ul>
+</div></section>
+
+<section class="gris" id="costos"><div class="in"><h2>Cuánto cuesta</h2>
+<p class="lead">Con la oferta de Google pagás 7.800 pesos argentinos por mes durante los primeros 3 meses. Si lo maximizás, te rinde para <strong>101 clips de 8 segundos por mes</strong>.</p>
+<div class="cuenta"><p class="max"><b>101</b>clips por mes</p><p><b>20</b>videos de 40 s</p><p><b>$390</b>pesos por video</p></div>
+<h3>De dónde sale la cuenta</h3>
+<p>Flow cobra en créditos. Con Omni Flash 1.2 en 720p, un clip de 8 segundos gasta 24. Un video de 40 segundos son 5 clips, o sea 120 créditos.</p>
+<table><thead><tr><th>Por mes</th><th>Clips de 8 s</th><th>Videos de 40 s</th></tr></thead><tbody>
+<tr><td>Plan Google AI Pro<small>1.000 créditos por mes</small></td><td>41</td><td>8</td></tr>
+<tr><td>Créditos gratis<small>50 por día, alcanzan para 2 clips diarios</small></td><td>60</td><td>12</td></tr>
+<tr><td>Total</td><td>101</td><td>20</td></tr></tbody></table>
+<ul><li><strong>Para llegar a 101</strong> usá los créditos gratis todos los días, porque no se acumulan, y hacé cada clip una sola vez en 720p.</li>
+<li><strong>Sin pagar nada</strong> podés hacer un video de 40 segundos cada 3 días con los créditos gratis.</li>
+<li><strong>Las fotos y la ficha</strong> no gastan créditos. Solo tienen un tope por día.</li>
+<li><strong>Tu voz clonada</strong> se paga aparte: la suscripción de <a href="https://try.elevenlabs.io/gywa3rtmd1g4">ElevenLabs</a> arranca en unos 6 USD por mes.</li></ul>
+<h3 id="maximizar">Tip para maximizar: probá en 360p</h3>
+<p>Un clip de 8 segundos gasta 8 créditos en 360p y 24 en 720p. Hacés tres pruebas por lo que cuesta un solo clip final.</p>
+<ol><li>Generá el clip en <strong>360p</strong> y mirá la cara, las manos y la voz.</li>
+<li>Si algo falla, corregí el prompt y volvé a probar en 360p.</li>
+<li>Si salió bien, hacelo en <strong>720p</strong> con el mismo prompt y las mismas imágenes. Puede salir un poco distinto, porque es un clip nuevo.</li></ol>
+<p>Con una prueba en 360p por clip te rinde para unos 15 videos por mes. Si repetís cada clip directo en 720p, te quedan 10.</p>
+<p><strong>Si querés la misma toma:</strong> con el plan pago, Flow también deja escalar el clip de 360p a 720p o 1080p por 0 créditos. Compará la calidad de las dos formas y quedate con la que más te guste.</p>
+<p class="nota">La oferta puede cambiar según tu cuenta: fijate el precio que te aparece antes de pagar. Después del tercer mes pasa al precio normal, que hoy es de 29.885 pesos por mes y puede sumar impuestos. Si no lo vas a seguir usando, cancelalo antes.</p>
+<p>Datos de diciembre de 2026. Los confirmás en la <a href="https://support.google.com/flow/answer/16526234">ayuda de Flow</a>, los <a href="https://gemini.google/ar/subscriptions/?hl=es-419">planes de Google</a> y los <a href="https://elevenlabs.io/pricing">precios de ElevenLabs</a>.</p>
+</div></section>
+
+<section class="lima"><div class="in"><h2>¿Preferís que te lo haga yo?</h2>
+<p class="lead">Mandame tu foto y tu audio, y te devuelvo los videos listos para publicar.</p>
+<a class="cta" href="https://iantoledo-ia.github.io/Portfolio/">Ver servicios completos</a>
+<p class="ig">O escribime por Instagram: <a href="https://www.instagram.com/ian.toledo_/">@ian.toledo_</a></p></div></section>
+<footer><div class="in">Tu clon, paso a paso · Ian Toledo</div></footer>
+
+<script>{
+const $=s=>document.querySelector(s);
+// ficha: nueve cabezas simples; x,y = hacia dónde mira
+const A=[[0,0],[-1,0],[1,0],[-.5,0],[.5,0],[0,.7],[0,-.7],[0,0,1],[0,0]];
+$('#fi').innerHTML=A.map(([x,y,s],i)=>{const u=i%3*30+15,v=(i/3|0)*40+19,e=3.4*(1-.45*Math.abs(x));return`<rect x="${u-13.5}" y="${v-17.5}" width="27" height="37" rx="3" fill="#DCDED4"/><path d="M${u-11} ${v+19.5}q1-9 11-9t11 9z" fill="#0F100D"/><rect x="${u-3}" y="${v+5}" width="6" height="8" fill="#B98560"/><ellipse cx="${u}" cy="${v}" rx="7.2" ry="9" fill="#D9A47C"/><path d="M${u-7.6} ${v-1}q-.6-9.5 7.6-9.5t7.6 9.5q-2-5-7.6-5t-7.6 5z" fill="#2B1A14"/>${[-1,1].filter(k=>Math.abs(x)<1||k===x).map(k=>`<circle cx="${u+x*3.6+k*(Math.abs(x)===1?1:e*.85)}" cy="${v+y*2.4}" r=".9" fill="#0F100D"/>`).join('')}<path d="M${u+x*4-2} ${v+5+y*1.6}${s?'h4':'q2 1.6 4 0'}" stroke="#0F100D" stroke-width=".8" fill="none" stroke-linecap="round"/>`}).join('');
+const BL='Reference image 1 defines the scene, framing, composition and action. Reference image 2 is a character sheet provided only as an identity reference: match the subject\'s facial features, proportions and physical traits exactly. Do not copy the layout, background, framing or poses from reference image 2.';
+const VO={h:'Voice: a youthful male voice — a guy in his mid-20s, bright and fairly high-pitched, light and energetic, casual relaxed pace.',m:'Voice: a youthful female voice — a woman in her mid-20s, bright and fairly high-pitched, light and breezy, casual relaxed pace.'};
+const arma=()=>{const g=$('#gu').value.trim().replace(/\s+/g,' '),s=$('#mu').checked?'m':'h',n=g?g.split(' ').length:0,t=Math.max(1,Math.round(n/2.6));
+ $('#sa').textContent=`${BL}\n\nRealistic arm movements, the ${s==='h'?'man':'woman'} says exactly with direct clear energy: "${g||'[tu guion acá]'}"\n\n${VO[s]}`;
+ $('#cu').textContent=!n?'Escribí lo que va a decir tu clon.':n>21?`${n} palabras, unos ${t} segundos. Es largo para un clip de 8: dividilo en dos.`:`${n} palabras, unos ${t} segundos. Entra en un clip de 8.`};
+$('#gu').addEventListener('input',arma);$('#ho').addEventListener('change',arma);$('#mu').addEventListener('change',arma);arma();
+document.querySelectorAll('.box button').forEach(b=>{b.type='button';b.setAttribute('aria-label','Copiar: '+b.parentNode.firstChild.textContent);b.addEventListener('click',async()=>{const p=b.closest('.box').querySelector('pre');let ok=true;
+ try{await navigator.clipboard.writeText(p.textContent)}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{ok=false}if(ok)s.removeAllRanges()}
+ b.textContent=ok?'Copiado':'Mantené apretado y copiá';setTimeout(()=>b.textContent='Copiar',2200)})});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('video').pause();
+}</script></body></html>
